@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quizzy | کوییزی</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root{--bg:#f3f1ff;--card:#fff;--ink:#23164a;--main:#5b3df5;color-scheme:light}
@@ -85,6 +85,33 @@ $('#file').onchange=async e=>{try{const z=JSON.parse(await e.target.files[0].tex
 on('start',()=>{const ok=quiz.qs.length&&quiz.qs.every(x=>x.q.trim()&&x.o.filter(o=>o.trim()).length>1&&x.o[x.c]?.trim());if(ok)openRoom();else $('#err').textContent=t('bad')});
 }
 
+/* Relay: messages go through a free public MQTT server */
+const RELAY='wss://broker.emqx.io:8084/mqtt', ROOT='quizzy-k7m2x9/';
+const emitter=o=>{const h={};o.on=(e,f)=>{h[e]=f};o.emit=(e,a)=>h[e]?.(a);return o};
+class Peer{
+ constructor(id){emitter(this);this.destroyed=false;
+  const host=!!id;this.id=id||'u';const conns=new Map();
+  this.m=mqtt.connect(RELAY,{connectTimeout:10000,reconnectPeriod:2000,will:host?{topic:ROOT+id+'/bye',payload:'1',qos:1}:undefined});
+  const fail=setTimeout(()=>this.emit('error'),12000);
+  let opened=false;
+  this.m.on('connect',()=>{clearTimeout(fail);
+   const start=()=>{if(!opened){opened=true;this.emit('open')}else this.link?.emit('open')};
+   if(host)this.m.subscribe(ROOT+id+'/up',{qos:1},start);else start()});
+  this.m.on('message',(topic,buf)=>{let d;try{d=JSON.parse(buf)}catch{return}
+   if(!host){if(topic.endsWith('/bye'))this.link?.emit('close');else this.link?.emit('data',d);return}
+   if(typeof d?.from!='string')return;
+   let c=conns.get(d.from);
+   if(!c){c=emitter({open:true,send:x=>this.pub(id+'/to/'+d.from,x)});conns.set(d.from,c);this.emit('connection',c)}
+   c.emit('data',d.data)});
+ }
+ pub(t,x){this.m.publish(ROOT+t,JSON.stringify(x),{qos:1})}
+ connect(hostId){const me=Math.random().toString(36).slice(2);
+  const c=this.link=emitter({send:x=>this.pub(hostId+'/up',{from:me,data:x})});
+  this.m.subscribe([ROOT+hostId+'/to/'+me,ROOT+hostId+'/bye'],{qos:1},()=>c.emit('open'));return c}
+ reconnect(){}
+ destroy(){this.destroyed=true;this.m.end()}
+}
+
 /* Host */
 let G;
 function openRoom(){
@@ -92,7 +119,7 @@ const pin=String(Math.floor(100000+Math.random()*900000));
 html(`<p>${t('conn')}</p>`);view=()=>{};
 const qs=quiz.qs.map(x=>{const keep=x.o.map((o,i)=>[o,i]).filter(a=>a[0].trim());return{q:x.q,t:x.t,o:keep.map(a=>a[0]),c:keep.findIndex(a=>a[1]==x.c)}});
 const peer=new Peer('quizzy-'+pin);
-peer.on('open',()=>{G={pin,qs,n:-1,phase:'lobby',p:new Map()};onbeforeunload=e=>e.preventDefault();go(hostView)});
+peer.on('open',()=>{if(G)return;G={pin,qs,n:-1,phase:'lobby',p:new Map()};onbeforeunload=e=>e.preventDefault();go(hostView)});
 peer.on('error',e=>{if(!G){peer.destroy();html(`<p>${t('fail')}</p><button id="r">${t('back')}</button>`);on('r',()=>go(editor))}});
 peer.on('disconnected',()=>{if(!peer.destroyed)peer.reconnect()});
 peer.on('connection',c=>{let id;
