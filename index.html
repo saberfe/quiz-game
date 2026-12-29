@@ -27,7 +27,7 @@ button:active{transform:scale(.97)}
 .ans{min-height:110px;border:0;color:#fff;font-size:1.2rem;overflow-wrap:anywhere}
 .ans span{display:block;font-size:2rem}
 .a0{background:#cf2559}.a1{background:#1167c4}.a2{background:#a86400}.a3{background:#0b7d52}
-.dim{opacity:.3}.picked{outline:5px solid var(--ink)}
+.opt:has(:checked){outline:3px solid #0b7d52;border-radius:14px;padding:4px}.opt:has(:checked)::after{content:'✅'}.dim{opacity:.3}.picked{outline:5px solid var(--ink)}
 .pin{font-size:3.5rem;font-weight:900;letter-spacing:.1em;direction:ltr}
 #qr{display:inline-block;background:#fff;padding:10px;border-radius:12px}
 .chip{background:var(--card);border-radius:99px;padding:4px 14px}
@@ -41,8 +41,8 @@ button:active{transform:scale(.97)}
 </main>
 <script>
 const T={
-en:{join:'Join a game',host:'Create or host a quiz',pin:'Game PIN',name:'Your name',enter:'Join',title:'Quiz title',q:'Question',addQ:'Add question',addTF:'Add true/false',del:'Delete',sec:'seconds',start:'Open the game room',save:'Download quiz',load:'Load quiz file',back:'Back',T:'True',F:'False',scan:'Scan the code or enter the PIN',begin:'Start',wait:'You’re in! Waiting for the host…',answered:'answered',show:'Show answer',next:'Next',board:'Leaderboard',end:'Final results',sent:'Answer sent. Waiting…',right:'Correct! 🎉',wrong:'Not this time 🙈',score:'Score',rank:'Rank',conn:'Connecting…',lost:'Connection lost. Check your internet and join again.',fail:'Couldn’t connect. Check the PIN, or try another network.',bad:'Fill in each question and at least two answers, and mark a correct one that isn’t empty.',badfile:'This file isn’t a valid quiz.',mark:'Select the circle next to the correct answer.',again:'New game'},
-fa:{join:'ورود به بازی',host:'ساخت و برگزاری کوییز',pin:'کد بازی',name:'نام شما',enter:'ورود',title:'عنوان کوییز',q:'سؤال',addQ:'افزودن سؤال',addTF:'افزودن درست/نادرست',del:'حذف',sec:'ثانیه',start:'باز کردن اتاق بازی',save:'دانلود کوییز',load:'بارگذاری فایل کوییز',back:'بازگشت',T:'درست',F:'نادرست',scan:'کد را اسکن کنید یا کد بازی را وارد کنید',begin:'شروع',wait:'وارد شدید! منتظر میزبان…',answered:'پاسخ داده‌اند',show:'نمایش جواب',next:'بعدی',board:'جدول امتیازها',end:'نتیجهٔ نهایی',sent:'پاسخ ثبت شد. کمی صبر کنید…',right:'درست بود! 🎉',wrong:'این بار نشد 🙈',score:'امتیاز',rank:'رتبه',conn:'در حال اتصال…',lost:'اتصال قطع شد. اینترنت را بررسی کنید و دوباره وارد شوید.',fail:'اتصال برقرار نشد. کد بازی را بررسی کنید یا شبکهٔ دیگری را امتحان کنید.',bad:'متن هر سؤال و حداقل دو گزینه را بنویسید و یک گزینهٔ پرشده را درست علامت بزنید.',badfile:'این فایل کوییز معتبری نیست.',mark:'دایرهٔ کنار جواب درست را انتخاب کنید.',again:'بازی جدید'}};
+en:{join:'Join a game',host:'Create or host a quiz',pin:'Game PIN',name:'Your name',enter:'Join',title:'Quiz title',q:'Question',addQ:'Add question',addTF:'Add true/false',del:'Delete',sec:'seconds',start:'Open the game room',save:'Download quiz',load:'Load quiz file',back:'Back',T:'True',F:'False',scan:'Scan the code or enter the PIN',begin:'Start',wait:'You’re in! Waiting for the host…',answered:'answered',pick:'Tap the correct answer, then press Show answer',stop:'Stop answers',net:'This network can’t reach the game servers. Try another Wi-Fi or mobile data.',show:'Show answer',next:'Next',board:'Leaderboard',end:'Final results',sent:'Answer sent. Waiting…',right:'Correct! 🎉',wrong:'Not this time 🙈',score:'Score',rank:'Rank',conn:'Connecting…',lost:'Connection lost. Check your internet and join again.',fail:'Couldn’t connect. Check the PIN, or try another network.',bad:'Fill in each question and at least two answers, and mark a correct one that isn’t empty.',badfile:'This file isn’t a valid quiz.',mark:'Select the circle next to the correct answer.',again:'New game'},
+fa:{join:'ورود به بازی',host:'ساخت و برگزاری کوییز',pin:'کد بازی',name:'نام شما',enter:'ورود',title:'عنوان کوییز',q:'سؤال',addQ:'افزودن سؤال',addTF:'افزودن درست/نادرست',del:'حذف',sec:'ثانیه',start:'باز کردن اتاق بازی',save:'دانلود کوییز',load:'بارگذاری فایل کوییز',back:'بازگشت',T:'درست',F:'نادرست',scan:'کد را اسکن کنید یا کد بازی را وارد کنید',begin:'شروع',wait:'وارد شدید! منتظر میزبان…',answered:'پاسخ داده‌اند',pick:'جواب درست را لمس کنید و سپس «نمایش جواب» را بزنید',stop:'پایان پاسخ‌دهی',net:'این شبکه به سرور بازی دسترسی ندارد. وای‌فای دیگر یا اینترنت همراه را امتحان کنید.',show:'نمایش جواب',next:'بعدی',board:'جدول امتیازها',end:'نتیجهٔ نهایی',sent:'پاسخ ثبت شد. کمی صبر کنید…',right:'درست بود! 🎉',wrong:'این بار نشد 🙈',score:'امتیاز',rank:'رتبه',conn:'در حال اتصال…',lost:'اتصال قطع شد. اینترنت را بررسی کنید و دوباره وارد شوید.',fail:'اتصال برقرار نشد. کد بازی را بررسی کنید یا شبکهٔ دیگری را امتحان کنید.',bad:'متن هر سؤال و حداقل دو گزینه را بنویسید و یک گزینهٔ پرشده را درست علامت بزنید.',badfile:'این فایل کوییز معتبری نیست.',mark:'دایرهٔ کنار جواب درست را انتخاب کنید.',again:'بازی جدید'}};
 const $=s=>document.querySelector(s), ICON=['🍓','🐳','🍋','🥝'];
 const get=(k,s=localStorage)=>{try{return s.getItem(k)}catch{return null}};
 const set=(k,v,s=localStorage)=>{try{s.setItem(k,v)}catch{}};
@@ -85,31 +85,34 @@ $('#file').onchange=async e=>{try{const z=JSON.parse(await e.target.files[0].tex
 on('start',()=>{const ok=quiz.qs.length&&quiz.qs.every(x=>x.q.trim()&&x.o.filter(o=>o.trim()).length>1&&x.o[x.c]?.trim());if(ok)openRoom();else $('#err').textContent=t('bad')});
 }
 
-/* Relay: messages go through a free public MQTT server */
-const RELAY='wss://broker.emqx.io:8084/mqtt', ROOT='quizzy-k7m2x9/';
+/* Relay: the host listens on two free public servers; a player tries one, then the other */
+const RELAYS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'], ROOT='quizzy-k7m2x9/';
 const emitter=o=>{const h={};o.on=(e,f)=>{h[e]=f};o.emit=(e,a)=>h[e]?.(a);return o};
+const client=(url,will)=>mqtt.connect(url,{connectTimeout:8000,reconnectPeriod:2000,will});
 class Peer{
- constructor(id){emitter(this);this.destroyed=false;
-  const host=!!id;this.id=id||'u';const conns=new Map();
-  this.m=mqtt.connect(RELAY,{connectTimeout:10000,reconnectPeriod:2000,will:host?{topic:ROOT+id+'/bye',payload:'1',qos:1}:undefined});
+ constructor(id){emitter(this);this.destroyed=false;const conns=new Map();let opened=false;
   const fail=setTimeout(()=>this.emit('error'),12000);
-  let opened=false;
-  this.m.on('connect',()=>{clearTimeout(fail);
-   const start=()=>{if(!opened){opened=true;this.emit('open')}else this.link?.emit('open')};
-   if(host)this.m.subscribe(ROOT+id+'/up',{qos:1},start);else start()});
-  this.m.on('message',(topic,buf)=>{let d;try{d=JSON.parse(buf)}catch{return}
-   if(!host){if(topic.endsWith('/bye'))this.link?.emit('close');else this.link?.emit('data',d);return}
-   if(typeof d?.from!='string')return;
-   let c=conns.get(d.from);
-   if(!c){c=emitter({open:true,send:x=>this.pub(id+'/to/'+d.from,x)});conns.set(d.from,c);this.emit('connection',c)}
-   c.emit('data',d.data)});
+  this.ms=RELAYS.map((url,k)=>{const m=client(url,{topic:ROOT+id+'/bye',payload:'1',qos:1});
+   m.on('connect',()=>m.subscribe(ROOT+id+'/up',{qos:1},()=>{clearTimeout(fail);if(!opened){opened=true;this.emit('open')}}));
+   m.on('message',(_,buf)=>{let d;try{d=JSON.parse(buf)}catch{return}
+    if(typeof d?.from!='string')return;
+    let c=conns.get(k+d.from);
+    if(!c){c=emitter({open:true,send:x=>m.publish(ROOT+id+'/to/'+d.from,JSON.stringify(x),{qos:1})});conns.set(k+d.from,c);this.emit('connection',c)}
+    c.emit('data',d.data)});
+   return m});
  }
- pub(t,x){this.m.publish(ROOT+t,JSON.stringify(x),{qos:1})}
- connect(hostId){const me=Math.random().toString(36).slice(2);
-  const c=this.link=emitter({send:x=>this.pub(hostId+'/up',{from:me,data:x})});
-  this.m.subscribe([ROOT+hostId+'/to/'+me,ROOT+hostId+'/bye'],{qos:1},()=>c.emit('open'));return c}
  reconnect(){}
- destroy(){this.destroyed=true;this.m.end()}
+ destroy(){this.destroyed=true;this.ms.forEach(m=>m.end())}
+}
+function link(hostId){
+ const me=Math.random().toString(36).slice(2);let m,timer,k=0,got=false,reached=false,off=false;
+ const c=emitter({send:x=>m.publish(ROOT+hostId+'/up',JSON.stringify({from:me,data:x}),{qos:1}),end:()=>{off=true;clearTimeout(timer);m.end()}});
+ const attempt=()=>{m=client(RELAYS[k]);
+  m.on('connect',()=>{reached=true;m.subscribe([ROOT+hostId+'/to/'+me,ROOT+hostId+'/bye'],{qos:1},()=>c.emit('open'))});
+  m.on('message',(topic,buf)=>{if(off)return;if(topic.endsWith('/bye')){if(got)c.emit('close');return}
+   let d;try{d=JSON.parse(buf)}catch{return}got=true;clearTimeout(timer);c.emit('data',d)});
+  timer=setTimeout(()=>{m.end(true);if(++k<RELAYS.length)attempt();else c.emit('error',reached?'fail':'net')},9000)};
+ attempt();return c;
 }
 
 /* Host */
@@ -129,28 +132,30 @@ if(m?.type=='join'&&typeof m.id=='string'){id=m.id;let p=G.p.get(id);
  p.c=c;send(p);if(G.phase=='lobby')render()}
 const p=G.p.get(id),q=G.qs[G.n];
 if(p&&m?.type=='answer'&&m.n===G.n&&G.phase=='q'&&p.a==null&&q.o[m.i]!=null){
- p.a=m.i;p.gain=m.i===q.c?Math.round(500+500*Math.max(0,G.until-Date.now())/(q.t*1000)):0;
- if([...G.p.values()].every(x=>x.a!=null||!x.c.open))reveal();else render()}
+ p.a=m.i;p.frac=Math.max(0,G.until-Date.now())/(q.t*1000);
+ if([...G.p.values()].every(x=>x.a!=null||!x.c.open))close();else render()}
 })});
 }
 const ranked=()=>[...G.p.values()].sort((a,b)=>b.score-a.score);
 function send(p){if(!p.c.open)return;const q=G.qs[G.n];
-p.c.send({phase:G.phase,n:G.n,q:q?.q,o:q?.o,done:p.a!=null,ok:G.phase=='reveal'?p.a===q.c:null,score:p.score,rank:ranked().indexOf(p)+1})}
+p.c.send({left:Math.max(0,G.until-Date.now()),top:['q','pick'].includes(G.phase)?null:ranked().map(x=>[x.name,x.score]),phase:G.phase,n:G.n,q:q?.q,o:q?.o,done:p.a!=null,ok:G.phase=='reveal'?p.a===q.c:null,score:p.score,rank:ranked().indexOf(p)+1})}
 function phase(x){G.phase=x;G.p.forEach(send);render()}
-function nextQ(){G.n++;if(!G.qs[G.n])return phase('end');G.p.forEach(p=>{p.a=null;p.gain=0});
+function nextQ(){G.n++;if(!G.qs[G.n])return phase('end');G.p.forEach(p=>{p.a=null});
 const ms=G.qs[G.n].t*1000;G.until=Date.now()+ms;clearInterval(G.timer);
-G.timer=setInterval(()=>{if(Date.now()>=G.until)reveal();else if($('#time'))$('#time').textContent=num(Math.ceil((G.until-Date.now())/1000))},250);
+G.timer=setInterval(()=>{if(Date.now()>=G.until)close();else if($('#time'))$('#time').textContent=num(Math.ceil((G.until-Date.now())/1000))},250);
 phase('q')}
-function reveal(){if(G.phase!='q')return;clearInterval(G.timer);G.p.forEach(p=>p.score+=p.gain);phase('reveal')}
+function close(){if(G.phase!='q')return;clearInterval(G.timer);phase('pick')}
+function reveal(){const q=G.qs[G.n];G.p.forEach(p=>{if(p.a===q.c)p.score+=Math.round(500+500*p.frac)});phase('reveal')}
 function hostView(){
 const q=G.qs[G.n],ps=[...G.p.values()];
 const btn=(x)=>`<div class="row"><button class="go" id="nx">${t(x)}</button></div>`;
 if(G.phase=='lobby'){const url=location.href.split('#')[0]+'#'+G.pin;
  html(`<p>${t('scan')}</p><div class="pin">${G.pin}</div><div id="qr"></div><p dir="ltr"><small>${esc(url)}</small></p><div class="row">${ps.map(p=>`<span class="chip"><bdi>${esc(p.name)}</bdi></span>`).join('')}</div>${ps.length?btn('begin'):''}`);
  new QRCode($('#qr'),{text:url,width:180,height:180});on('nx',nextQ)}
-else if(G.phase=='q'||G.phase=='reveal'){const r=G.phase=='reveal';
- html(`<h1 dir="auto">${esc(q.q)}</h1><p>${r?'':`⏱️ <b id="time">${num(Math.ceil((G.until-Date.now())/1000))}</b> | `}${num(ps.filter(p=>p.a!=null).length)}/${num(ps.length)} ${t('answered')}</p>${tiles(q.o,i=>r&&i!=q.c?'dim':'')}${btn(r?'board':'show')}`);
- on('nx',r?()=>phase('board'):reveal)}
+else if(['q','pick','reveal'].includes(G.phase)){const r=G.phase=='reveal',pk=G.phase=='pick';
+ html(`<h1 dir="auto">${esc(q.q)}</h1><p>${pk?`<b>${t('pick')}</b><br>`:r?'':`⏱️ <b id="time">${num(Math.ceil((G.until-Date.now())/1000))}</b> | `}${num(ps.filter(p=>p.a!=null).length)}/${num(ps.length)} ${t('answered')}</p>${tiles(q.o,i=>r&&i!=q.c?'dim':pk&&i==q.c?'picked':'')}${btn(r?'board':pk?'show':'stop')}`);
+ on('nx',r?()=>phase('board'):pk?reveal:close);
+ if(pk)document.querySelectorAll('.ans').forEach(b=>b.onclick=()=>{q.c=+b.dataset.i;render()})}
 else{const end=G.phase=='end';
  html(`<h1>${t(end?'end':'board')}</h1>${ranked().slice(0,end?30:5).map((p,i)=>`<div class="li"><span>${['🥇','🥈','🥉'][i]||num(i+1)} <bdi>${esc(p.name)}</bdi></span><b>${num(p.score)}</b></div>`).join('')}${btn(end?'again':'next')}`);
  on('nx',end?()=>{onbeforeunload=null;location.href=location.pathname}:nextQ)}
@@ -164,21 +169,20 @@ on('in',()=>{const pin=$('#pin').value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸
 }
 function connect(pin,name){
 let id=get('pid',sessionStorage);if(!id){id=Math.random().toString(36).slice(2);set('pid',id,sessionStorage)}
-let s,peer=new Peer(),dead=false;
+let s,until=0,dead=false;const c=link('quizzy-'+pin);
 view=()=>html(`<p>${t('conn')}</p>`);render();
-const stop=k=>{if(dead||s?.phase=='end')return;dead=true;clearTimeout(timer);peer.destroy();view=()=>{html(`<p>${t(k)}</p><button id="r">${t('back')}</button>`);on('r',()=>go(joinForm))};render()};
-const timer=setTimeout(()=>stop('fail'),15000);
-peer.on('error',()=>stop('fail'));
-peer.on('open',()=>{const c=peer.connect('quizzy-'+pin,{reliable:true});
+const tick=setInterval(()=>{if($('#ptime'))$('#ptime').textContent=num(Math.max(0,Math.ceil((until-Date.now())/1000)))},250);
+const stop=k=>{if(dead||s?.phase=='end')return;dead=true;clearInterval(tick);c.end();view=()=>{html(`<p>${t(k)}</p><button id="r">${t('back')}</button>`);on('r',()=>go(joinForm))};render()};
+c.on('error',stop);
 c.on('open',()=>c.send({type:'join',id,name}));
 c.on('close',()=>stop('lost'));
-c.on('data',m=>{clearTimeout(timer);s=m;view=()=>{
+c.on('data',m=>{if(dead)return;s=m;if(m.phase=='q')until=Date.now()+m.left;view=()=>{
  if(s.phase=='lobby')html(`<h1>${t('wait')}</h1><p><bdi>${esc(name)}</bdi></p>`);
- else if(s.phase=='q'&&!s.done){html(`<h1 dir="auto">${esc(s.q)}</h1>${tiles(s.o)}`);
+ else if(s.phase=='q'&&!s.done){html(`<p>⏱️ <b id="ptime">${num(Math.max(0,Math.ceil((until-Date.now())/1000)))}</b></p><h1 dir="auto">${esc(s.q)}</h1>${tiles(s.o)}`);
   document.querySelectorAll('.ans').forEach(b=>b.onclick=()=>{s.done=true;c.send({type:'answer',n:s.n,i:+b.dataset.i});render()})}
- else if(s.phase=='q')html(`<h1>${t('sent')}</h1>`);
- else html(`<h1>${s.phase=='reveal'?t(s.ok?'right':'wrong'):t(s.phase=='end'?'end':'board')}</h1><p>${t('score')}: <b>${num(s.score)}</b> | ${t('rank')}: <b>${num(s.rank)}</b></p>`)
-};render()})});
+ else if(s.phase=='q'||s.phase=='pick')html(`<h1>${t('sent')}</h1>`);
+ else html(`<h1>${s.phase=='reveal'?t(s.ok?'right':'wrong'):t(s.phase=='end'?'end':'board')}</h1><p>${t('score')}: <b>${num(s.score)}</b> | ${t('rank')}: <b>${num(s.rank)}</b></p>${(s.top||[]).map((p,i)=>`<div class="li"><span>${num(i+1)} <bdi>${esc(p[0])}</bdi>${i+1==s.rank?' ⭐':''}</span><b>${num(p[1])}</b></div>`).join('')}`)
+};render()});
 }
 if(location.hash.length>1)view=joinForm;
 render();
